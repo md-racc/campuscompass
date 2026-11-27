@@ -1,22 +1,54 @@
 #include "CampusCompass.h"
 
+#include <limits>
 #include <string>
 
-using namespace std;
+// number conversion
+bool number(const std::string &text, int &value) {
+  if (text.empty()) return false;
+  long long result = 0;
+  for (char c : text) {
+    if (c < '0' || c > '9') return false;
+    result = result * 10 + c - '0';
+    if (result > std::numeric_limits<int>::max()) return false;
+  }
+  value = static_cast<int>(result);
+  return true;
+}
 
-CampusCompass::CampusCompass() {
-    // initialize your object
+// copied from proj1
+bool validId(const std::string &id) {
+  if (id.size() != 8) return false;
+  for (char c : id) {
+    if (!std::isdigit(static_cast<unsigned char>(c))) {
+      return false;
+    }
+  }
+  return true;
+}
+
+// class code verifier
+bool validCode(const std::string &code) {
+  if (code.size() != 7) return false;
+  for (int i = 0; i < 7; ++i) {
+    if (i < 3) {
+      if (code[i] < 'A' || code[i] > 'Z') return false;
+    } else {
+      if (code[i] < '0' || code[i] > '9') return false;
+    }
+  }
+  return true;
 }
 
 bool CampusCompass::ParseCSV(const string &edges_filepath, const string &classes_filepath) {
-    // return boolean based on whether parsing was successful or not
-    return true;
+  // return boolean based on whether parsing was successful or not
+  return true;
 }
 
 bool CampusCompass::ParseCommand(const string &command) {
-    // do whatever regex you need to parse validity
-    // hint: return a boolean for validation when testing. For example:
-    bool is_valid = true; // replace with your actual validity checking
+  // do whatever regex you need to parse validity
+  // hint: return a boolean for validation when testing. For example:
+  bool is_valid = true; // replace with your actual validity checking
 
-    return is_valid;
+  return is_valid;
 }

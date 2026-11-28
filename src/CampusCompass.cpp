@@ -1,5 +1,6 @@
 #include "CampusCompass.h"
 
+#include <fstream>
 #include <limits>
 #include <sstream>
 #include <string>
@@ -80,8 +81,97 @@ std::string Graph::edgeStatus(int first, int second) const {
   return edge->second.open ? "open" : "closed";
 }
 
-bool CampusCompass::ParseCSV(const string &edges_filepath, const string &classes_filepath) {
-  // return boolean based on whether parsing was successful or not
+bool CampusCompass::ParseCSV(const std::string &edgesPath, const std::string &classesPath) {
+  std::ifstream edges(edgesPath);
+  std::ifstream classes(classesPath);
+
+  if (!edges.is_open() || !classes.is_open()) {
+    return false;
+  }
+
+  Graph loadedGraph;
+  std::map<std::string, Course> loadedCourses;
+  std::string line;
+
+  // Read edges
+  if (!std::getline(edges, line)) {
+    return false;
+  }
+
+  while (std::getline(edges, line)) {
+    if (line.empty() || line == "\r") {
+      continue;
+    }
+
+    auto row = fields(line);
+
+    if (row.size() != 5) {
+      return false;
+    }
+
+    int first;
+    int second;
+    int time;
+
+    if (!number(row[0], first) || !number(row[1], second) || !number(row[4], time)) {
+      return false;
+    }
+
+    if (first == second) {
+      return false;
+    }
+
+    loadedGraph.addEdge(first, second, time);
+  }
+
+  // Read courses
+  if (!std::getline(classes, line)) {
+    return false;
+  }
+
+  while (std::getline(classes, line)) {
+    if (line.empty() || line == "\r") {
+      continue;
+    }
+
+    auto row = fields(line);
+
+    if (row.size() != 4) {
+      return false;
+    }
+
+    if (!validCode(row[0])) {
+      return false;
+    }
+
+    int location;
+
+    if (!number(row[1], location)) {
+      return false;
+    }
+
+    if (!loadedGraph.contains(location)) {
+      return false;
+    }
+
+    int start = minutes(row[2]);
+    int end = minutes(row[3]);
+
+    if (start < 0 || end < start) {
+      return false;
+    }
+
+    if (loadedCourses.count(row[0]) > 0) {
+      return false;
+    }
+
+    loadedCourses[row[0]] = {location, start, end};
+  }
+
+  graph = std::move(loadedGraph);
+  courses = std::move(loadedCourses);
+  students.clear();
+
   return true;
 }
 

@@ -14,24 +14,22 @@ static std::string run(CampusCompass &campus, const std::string &command) {
   return output.str();
 }
 
-static void loadFixture(CampusCompass &campus) {}
-
 TEST_CASE("Five incorrect commands") {
   CampusCompass compass;
-  loadFixture(campus);
+  REQUIRE(campus.ParseCSV("data/edges.csv", "data/classes.csv"));
 }
 TEST_CASE("Three edge cases") {
 
   CampusCompass compass;
-  loadFixture(campus);
+  REQUIRE(campus.ParseCSV("data/edges.csv", "data/classes.csv"));
 }
 TEST_CASE("Four student schedule commands") {
 
   CampusCompass compass;
-  loadFixture(campus);
+  REQUIRE(campus.ParseCSV("data/edges.csv", "data/classes.csv"));
 }
 TEST_CASE("Shortest route becomes unreachable after closure") {
 
   CampusCompass compass;
-  loadFixture(campus);
+  REQUIRE(campus.ParseCSV("data/edges.csv", "data/classes.csv"));
 }

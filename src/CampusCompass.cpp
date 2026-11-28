@@ -1,7 +1,9 @@
 #include "CampusCompass.h"
 
 #include <limits>
+#include <sstream>
 #include <string>
+#include <vector>
 
 // number conversion
 bool number(const std::string &text, int &value) {
@@ -38,6 +40,26 @@ bool validCode(const std::string &code) {
     }
   }
   return true;
+}
+
+std::vector<std::string> fields(std::string line) {
+  if (!line.empty() && line.back() == '\r') line.pop_back();
+  std::vector<std::string> result;
+  std::istringstream input(line);
+  std::string field;
+  while (std::getline(input, field, ',')) result.push_back(field);
+  return result;
+}
+
+int minutes(const std::string &time) {
+  auto colon{time.find(':')};
+  if (colon == std::string::npos) return -1;
+  int hour{0};
+  int minute{0};
+  if (!number(time.substr(0, colon), hour) || !number(time.substr(colon + 1), minute) ||
+      hour > 23 || minute > 59)
+    return -1;
+  return hour * 60 + minute;
 }
 
 bool CampusCompass::ParseCSV(const string &edges_filepath, const string &classes_filepath) {

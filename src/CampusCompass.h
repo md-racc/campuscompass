@@ -16,6 +16,7 @@ public:
     std::map<int, int> parent;
   };
 
+  std::string edgeStatus(int first, int second) const;
   bool contains(int vertex) const;
   void addEdge(int first, int second, int time);
   bool connected(int first, int second);

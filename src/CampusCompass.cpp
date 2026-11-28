@@ -62,6 +62,24 @@ int minutes(const std::string &time) {
   return hour * 60 + minute;
 }
 
+bool Graph::contains(int vertex) const {
+
+  return adj.count(vertex) != 0;
+}
+
+void Graph::addEdge(int first, int second, int time) {
+  adj[first][second] = {time, true};
+  adj[second][first] = {time, true};
+}
+
+std::string Graph::edgeStatus(int first, int second) const {
+  auto vertex = adj.find(first);
+  if (vertex == adj.end()) return "DNE";
+  auto edge = vertex->second.find(second);
+  if (edge == vertex->second.end()) return "DNE";
+  return edge->second.open ? "open" : "closed";
+}
+
 bool CampusCompass::ParseCSV(const string &edges_filepath, const string &classes_filepath) {
   // return boolean based on whether parsing was successful or not
   return true;

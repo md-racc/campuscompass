@@ -2,6 +2,7 @@
 
 #include <fstream>
 #include <limits>
+#include <queue>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -79,6 +80,26 @@ std::string Graph::edgeStatus(int first, int second) const {
   auto edge = vertex->second.find(second);
   if (edge == vertex->second.end()) return "DNE";
   return edge->second.open ? "open" : "closed";
+}
+
+bool Graph::connected(int first, int second) {
+  if (!contains(first) || !contains(second)) return false;
+  std::set<int> visited{first};
+  std::queue<int> pending;
+  pending.push(first);
+  while (!pending.empty()) {
+    int current = pending.front();
+    pending.pop();
+    if (current == second) return true;
+    for (const auto &[next, edge] : adj.at(current)) {
+      if (!edge.open) continue;
+      if (visited.count(next) == 0) {
+        visited.insert(next);
+        pending.push(next);
+      }
+    }
+  }
+  return false;
 }
 
 bool CampusCompass::ParseCSV(const std::string &edgesPath, const std::string &classesPath) {

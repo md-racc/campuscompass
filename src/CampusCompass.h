@@ -20,6 +20,7 @@ public:
   bool contains(int vertex) const;
   void addEdge(int first, int second, int time);
   bool connected(int first, int second);
+  void toggle(int first, int second);
   Paths shortestPath(int source) const;
 
 private:

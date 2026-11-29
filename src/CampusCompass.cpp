@@ -101,6 +101,10 @@ bool Graph::connected(int first, int second) {
   }
   return false;
 }
+void Graph::toggle(int first, int second) {
+  adj.at(first).at(second).open = !adj.at(first).at(second).open;
+  adj.at(second).at(first).open = adj.at(first).at(second).open;
+}
 
 bool CampusCompass::ParseCSV(const std::string &edgesPath, const std::string &classesPath) {
   std::ifstream edges(edgesPath);

@@ -101,6 +101,45 @@ bool Graph::connected(int first, int second) {
   }
   return false;
 }
+
+// dijistkra's copied from notes
+
+Graph::Paths Graph::shortestPath(int source) const {
+  Paths paths;
+  for (const auto &v : adj) {
+    paths.distance[v.first] = std::numeric_limits<int>::max();
+  }
+
+  if (!contains(source)) return paths;
+
+  std::priority_queue<std::pair<long long, int>,
+      std::vector<std::pair<long long, int>>,
+      std::greater<std::pair<long long, int>>>
+      pq;
+
+  paths.distance[source] = 0;
+  pq.push({0, source});
+
+  while (!pq.empty()) {
+    long long dist = pq.top().first;
+    int current = pq.top().second;
+    pq.pop();
+
+    if (dist != paths.distance.at(current)) continue;
+
+    for (const auto &[next, edge] : adj.at(current)) {
+      if (!edge.open) continue;
+
+      long long newDist = dist + edge.time;
+      if (newDist < paths.distance.at(next)) {
+        paths.distance[next] = newDist;
+        paths.parent[next] = current;
+        pq.push({newDist, next});
+      }
+    }
+  }
+  return paths;
+}
 void Graph::toggle(int first, int second) {
   adj.at(first).at(second).open = !adj.at(first).at(second).open;
   adj.at(second).at(first).open = adj.at(first).at(second).open;

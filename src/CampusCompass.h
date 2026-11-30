@@ -2,6 +2,7 @@
 #include <map>
 #include <set>
 #include <string>
+#include <vector>
 
 using namespace std;
 
@@ -22,6 +23,7 @@ public:
   bool connected(int first, int second);
   void toggle(int first, int second);
   Paths shortestPath(int source) const;
+  int zoneCost(int residence, const std::vector<int> &destinations) const;
 
 private:
   std::map<int, std::map<int, Edge>> adj;
@@ -50,5 +52,5 @@ public:
   // Think about what helper functions you will need in the algorithm
   CampusCompass() = default;
   bool ParseCSV(const string &edges_filepath, const string &classes_filepath);
-  bool ParseCommand(const string &command);
+  bool ParseCommand(const string &command, std::ostream &output);
 };

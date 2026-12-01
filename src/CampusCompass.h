@@ -1,5 +1,6 @@
 #pragma once
 #include <map>
+#include <ostream>
 #include <set>
 #include <string>
 #include <vector>
@@ -23,7 +24,7 @@ public:
   bool connected(int first, int second);
   void toggle(int first, int second);
   Paths shortestPath(int source) const;
-  int zoneCost(int residence, const std::vector<int> &destinations) const;
+  int zoneCost(int address, const std::vector<int> &destinations) const;
 
 private:
   std::map<int, std::map<int, Edge>> adj;

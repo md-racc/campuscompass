@@ -1,6 +1,8 @@
 #include "CampusCompass.h"
 
+#include <cctype>
 #include <fstream>
+#include <functional>
 #include <limits>
 #include <queue>
 #include <sstream>
@@ -9,26 +11,13 @@
 
 // number conversion
 bool number(const std::string &text, int &value) {
-  if (text.empty()) return false;
-  long long result = 0;
-  for (char c : text) {
-    if (c < '0' || c > '9') return false;
-    result = result * 10 + c - '0';
-    if (result > std::numeric_limits<int>::max()) return false;
-  }
-  value = static_cast<int>(result);
-  return true;
+  std::istringstream input(text);
+  return (input >> value) && value >= 0 && input.eof();
 }
 
 // copied from proj1
 bool validId(const std::string &id) {
-  if (id.size() != 8) return false;
-  for (char c : id) {
-    if (!std::isdigit(static_cast<unsigned char>(c))) {
-      return false;
-    }
-  }
-  return true;
+  return id.size() == 8 && id.find_first_not_of("0123456789") == std::string::npos;
 }
 
 // class code verifier
@@ -54,13 +43,11 @@ std::vector<std::string> fields(std::string line) {
 }
 
 int minutes(const std::string &time) {
-  auto colon{time.find(':')};
-  if (colon == std::string::npos) return -1;
-  int hour{0};
-  int minute{0};
-  if (!number(time.substr(0, colon), hour) || !number(time.substr(colon + 1), minute) ||
-      hour > 23 || minute > 59)
-    return -1;
+  std::istringstream input(time);
+  int hour, minute;
+  char colon;
+  if (!(input >> hour >> colon >> minute) || colon != ':') return -1;
+  if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return -1;
   return hour * 60 + minute;
 }
 
@@ -281,7 +268,6 @@ bool CampusCompass::ParseCSV(const std::string &edgesPath, const std::string &cl
   graph = std::move(loadedGraph);
   courses = std::move(loadedCourses);
   students.clear();
-
   return true;
 }
 
